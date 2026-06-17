@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>只年 | ZhiNian | znroot</title>
+    <meta
+      name="description"
+      content="只年 ZhiNian 的第一张线上名片，基于 znroot 打造的静态首页。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4efe7;
+        --bg-soft: #efe7db;
+        --card: rgba(255, 252, 246, 0.72);
+        --text: #1b1814;
+        --muted: #61594f;
+        --line: rgba(27, 24, 20, 0.12);
+        --brand: #153a31;
+        --brand-soft: #2f6c5c;
+        --accent: #cb7a48;
+        --shadow: 0 24px 60px rgba(21, 58, 49, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(203, 122, 72, 0.18), transparent 28%),
+          radial-gradient(circle at 85% 20%, rgba(21, 58, 49, 0.12), transparent 24%),
+          linear-gradient(135deg, var(--bg) 0%, #f7f2ea 38%, var(--bg-soft) 100%);
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(27, 24, 20, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(27, 24, 20, 0.025) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 88%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0 28px;
+      }
+
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark__icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), var(--brand-soft));
+        box-shadow: var(--shadow);
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 48px;
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 248, 240, 0.58));
+        box-shadow: var(--shadow);
+        animation: rise 0.9s ease-out both;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -90px;
+        top: -60px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(203, 122, 72, 0.25), transparent 68%);
+      }
+
+      .hero__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(21, 58, 49, 0.15);
+        color: var(--brand);
+        background: rgba(255, 255, 255, 0.58);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+      }
+
+      .hero h1 {
+        margin: 22px 0 16px;
+        max-width: 720px;
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(2.8rem, 9vw, 6rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .hero h1 span {
+        display: block;
+        color: var(--brand);
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.2vw, 1.15rem);
+        line-height: 1.8;
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 140px;
+        padding: 14px 20px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button--primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), #214f43);
+        box-shadow: 0 14px 30px rgba(21, 58, 49, 0.22);
+      }
+
+      .button--secondary {
+        color: var(--text);
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .hero__meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 38px;
+      }
+
+      .meta-card,
+      .content-card {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        backdrop-filter: blur(12px);
+      }
+
+      .meta-card {
+        padding: 18px 18px 20px;
+      }
+
+      .meta-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--brand);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .meta-card span {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .content-card {
+        padding: 28px;
+      }
+
+      .content-card h2 {
+        margin: 0 0 14px;
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.7rem;
+      }
+
+      .content-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .grid-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .grid-item {
+        padding: 18px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.58);
+        border: 1px solid rgba(27, 24, 20, 0.08);
+      }
+
+      .grid-item small {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .grid-item strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .quote {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100%;
+        background:
+          linear-gradient(180deg, rgba(21, 58, 49, 0.92), rgba(30, 73, 62, 0.96)),
+          var(--brand);
+        color: #f8f3ed;
+      }
+
+      .quote p {
+        color: rgba(248, 243, 237, 0.82);
+      }
+
+      .quote blockquote {
+        margin: 26px 0 0;
+        font-family: "Noto Serif SC", serif;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        line-height: 1.4;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 20px;
+        padding: 6px 4px 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 0.8s ease forwards;
+      }
+
+      .fade-up:nth-child(2) {
+        animation-delay: 120ms;
+      }
+
+      .fade-up:nth-child(3) {
+        animation-delay: 220ms;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          padding: 32px 24px;
+        }
+
+        .hero__meta,
+        .content {
+          grid-template-columns: 1fr;
+        }
+
+        .footer,
+        .nav {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          width: min(100% - 20px, 1120px);
+          padding-top: 14px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          gap: 12px 18px;
+        }
+
+        .hero h1 {
+          letter-spacing: -0.06em;
+        }
+
+        .content-card,
+        .meta-card {
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav">
+        <a class="brand-mark" href="#">
+          <span class="brand-mark__icon">ZN</span>
+          <span>znroot / ZhiNian</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#about">关于</a>
+          <a href="#identity">名字</a>
+          <a href="#future">以后</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero__eyebrow">First Site • Vercel Ready • 只年</div>
+          <h1>
+            从<span>只年 ZhiNian</span>
+            长成 znroot。
+          </h1>
+          <p>
+            这是一张先上线、再慢慢长内容的首页。它不急着解释一切，只先把名字、
+            气质和方向摆出来：中文叫只年，拼音是 ZhiNian，英文世界里我们也叫 znroot。
+          </p>
+
+          <div class="hero__actions">
+            <a class="button button--primary" href="#identity">看看名字</a>
+            <a class="button button--secondary" href="#about">了解一下</a>
+          </div>
+
+          <div class="hero__meta">
+            <article class="meta-card fade-up">
+              <strong>中文</strong>
+              <span>只年，适合放在页面主视觉里，更安静，也更有记忆点。</span>
+            </article>
+            <article class="meta-card fade-up">
+              <strong>Pinyin</strong>
+              <span>ZhiNian，适合品牌介绍、个人表达和更自然的双语切换。</span>
+            </article>
+            <article class="meta-card fade-up">
+              <strong>Domain</strong>
+              <span>znroot，像一个根节点，简洁、稳定，也更适合长期使用。</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="content" id="about">
+          <article class="content-card">
+            <h2>先有一张名片，再慢慢长成站点</h2>
+            <p>
+              如果你现在只是想先占住域名、挂一个像样的首页，这种结构就很合适。
+              它有品牌主标题、有中英文切换的空间，也留出了以后继续加内容的位置。
+              后面你可以往上接作品、博客、产品页，甚至直接演化成完整官网。
+            </p>
+
+            <div class="grid-list" id="future">
+              <div class="grid-item">
+                <small>01</small>
+                <strong>About / 关于我是谁</strong>
+                <span>加一段更正式的自我介绍，告诉别人 znroot 在做什么。</span>
+              </div>
+              <div class="grid-item">
+                <small>02</small>
+                <strong>Work / 做过什么</strong>
+                <span>后面可以接项目、作品集、链接卡片，静态站也完全够用。</span>
+              </div>
+              <div class="grid-item">
+                <small>03</small>
+                <strong>Contact / 怎么联系</strong>
+                <span>挂邮箱、GitHub、X 或微信引导，都可以直接补进来。</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="content-card quote" id="identity">
+            <div>
+              <h2>名字的三种打开方式</h2>
+              <p>一个中文名字，一个拼音，一个域名语境下的英文外壳。</p>
+            </div>
+            <blockquote>
+              “只年”是表达，<br />
+              “ZhiNian”是发音，<br />
+              “znroot”是根。
+            </blockquote>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© 2026 znroot</span>
+        <span>Built as a static first page for 只年 / ZhiNian.</span>
+      </footer>
+    </div>
+  </body>
+</html>
