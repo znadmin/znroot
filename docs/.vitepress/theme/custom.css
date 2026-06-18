@@ -1,0 +1,143 @@
+:root {
+  --vp-c-brand-1: #153a31;
+  --vp-c-brand-2: #214f43;
+  --vp-c-brand-3: #2f6c5c;
+  --vp-c-brand-soft: rgba(21, 58, 49, 0.14);
+  --vp-c-bg: #f7f1e8;
+  --vp-c-bg-soft: #f1e8dc;
+  --vp-c-bg-alt: #fbf8f2;
+  --vp-c-text-1: #1f1a16;
+  --vp-c-text-2: #5d564d;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #12372f 0%, #cb7a48 100%);
+  --vp-home-hero-image-background-image:
+    radial-gradient(circle at 30% 30%, rgba(203, 122, 72, 0.65), transparent 32%),
+    radial-gradient(circle at 72% 40%, rgba(21, 58, 49, 0.88), transparent 44%);
+  --vp-home-hero-image-filter: blur(54px);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(203, 122, 72, 0.15), transparent 24%),
+    linear-gradient(180deg, #f8f3eb 0%, #f3ebde 100%);
+}
+
+.Layout {
+  background-image:
+    linear-gradient(rgba(31, 26, 22, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 26, 22, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.VPNavBar {
+  background: rgba(248, 243, 235, 0.72) !important;
+  backdrop-filter: blur(16px);
+}
+
+.VPHomeHero .name,
+.VPHomeHero .text {
+  letter-spacing: -0.04em;
+}
+
+.VPHomeHero .text {
+  font-size: clamp(2.8rem, 7vw, 5.7rem);
+}
+
+.VPHomeHero .tagline {
+  max-width: 760px;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: var(--vp-c-text-2);
+}
+
+.VPButton.brand {
+  box-shadow: 0 16px 34px rgba(21, 58, 49, 0.22);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPHomeHero .name,
+.VPHomeHero .text {
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+}
+
+.vp-doc .brand-grid,
+.vp-doc .story-grid {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.vp-doc .brand-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vp-doc .story-grid {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.vp-doc .brand-card,
+.vp-doc .story-card,
+.vp-doc .quote-card {
+  border: 1px solid rgba(31, 26, 22, 0.08);
+  border-radius: 24px;
+  padding: 22px;
+  background: rgba(255, 252, 247, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(17, 38, 33, 0.08);
+}
+
+.vp-doc .brand-card strong,
+.vp-doc .story-card strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--vp-c-brand-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.vp-doc .quote-card {
+  color: #f8f3eb;
+  background:
+    linear-gradient(180deg, rgba(21, 58, 49, 0.94), rgba(31, 71, 61, 0.97)),
+    var(--vp-c-brand-1);
+}
+
+.vp-doc .quote-card p {
+  color: rgba(248, 243, 235, 0.78);
+}
+
+.vp-doc .quote-card blockquote {
+  margin: 20px 0 0;
+  border-left: 0;
+  padding-left: 0;
+  color: #fff8f0;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  line-height: 1.45;
+}
+
+.vp-doc .section-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 58, 49, 0.14);
+  color: var(--vp-c-brand-1);
+  background: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vp-doc .link-list a {
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .vp-doc .brand-grid,
+  .vp-doc .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
